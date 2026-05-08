@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>划词翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="#1a1a1a"/>
+          <text x="4" y="17" font-size="13" fill="white" font-family="sans-serif" font-weight="bold">译</text>
+        </svg>
+      </div>
+      <div class="title">
+        <h1>划词翻译</h1>
+        <span class="version">v1.0.0</span>
+      </div>
+    </div>
+
+    <!-- 翻译引擎 -->
+    <div class="section">
+      <label class="section-title">翻译引擎</label>
+      <div class="select-row">
+        <select id="provider">
+          <option value="google">Google Translate（免费，无需 Key）</option>
+          <option value="claude">Claude（Anthropic）</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="gemini">Gemini（Google）</option>
+        </select>
+      </div>
+
+      <!-- LLM 配置区，仅在选择 claude/deepseek 时显示 -->
+      <div id="llm-config" class="llm-config" style="display:none">
+        <div class="input-row">
+          <label>API Key</label>
+          <div class="key-input-wrap">
+            <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+            <button class="eye-btn" id="toggleKey" title="显示/隐藏">👁</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <label>模型 <span class="hint" id="model-hint"></span></label>
+          <input type="text" id="model" placeholder="留空使用默认模型">
+        </div>
+        <div class="model-tips" id="model-tips"></div>
+      </div>
+    </div>
+
+    <!-- 翻译方向 -->
+    <div class="section">
+      <label class="section-title">翻译方向</label>
+      <div class="radio-group">
+        <label class="radio-item">
+          <input type="radio" name="mode" value="auto" checked>
+          <span class="radio-label">
+            <strong>自动检测</strong>
+            <small>中文→英文，其他→中文</small>
+          </span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="mode" value="to-zh">
+          <span class="radio-label"><strong>始终译为中文</strong></span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="mode" value="to-en">
+          <span class="radio-label"><strong>始终译为英文</strong></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 触发方式 -->
+    <div class="section">
+      <label class="section-title">触发方式</label>
+      <div class="toggle-item">
+        <span>选中文字后自动翻译</span>
+        <label class="toggle">
+          <input type="checkbox" id="autoTranslate" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 整页翻译 -->
+    <div class="section">
+      <label class="section-title">整页翻译</label>
+      <button class="page-trans-btn" id="translatePageBtn">🌐 翻译整页</button>
+      <p class="yt-hint">使用当前翻译引擎翻译页面全文，翻译后可随时恢复原文</p>
+    </div>
+
+    <!-- YouTube 双语字幕 -->
+    <div class="section">
+      <label class="section-title">YouTube 双语字幕</label>
+      <div class="toggle-item">
+        <span>自动翻译 YouTube 字幕</span>
+        <label class="toggle">
+          <input type="checkbox" id="youtubeSubtitles">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="yt-hint">开启后，在 YouTube 视频字幕上方自动显示中文翻译（需先在视频中开启英文字幕）</p>
+    </div>
+
+    <div class="footer">
+      <button class="save-btn" id="saveBtn">保存设置</button>
+      <span class="save-hint" id="saveHint"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
